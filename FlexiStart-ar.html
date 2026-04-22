@@ -78,8 +78,8 @@ img,svg{display:block}
 .hero-lede{font-size:17px;color:var(--ink-2);line-height:1.8;max-width:440px;margin-bottom:32px}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
 .hero-stats{margin-top:80px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
-.stat{padding:28px 24px 28px 24px;border-left:1px solid var(--hairline)}
-.stat:first-child{border-left:none;padding-left:0}
+.stat{padding:28px 24px 28px 24px;border-right:1px solid var(--hairline)}
+.stat:first-child{border-right:none;padding-right:0}
 .stat-num{font-family:'Geist','Inter',sans-serif;font-size:48px;line-height:1;font-weight:400;letter-spacing:-.02em;direction:ltr;text-align:right}
 .stat-num .unit{font-size:22px;color:var(--teal)}
 .stat-label{margin-top:10px;font-size:13px;color:var(--ink-mute)}
@@ -109,7 +109,7 @@ img,svg{display:block}
 .service-card{background:var(--bg);padding:40px 32px 32px;display:flex;flex-direction:column;gap:20px;min-height:360px;transition:background .3s;cursor:pointer;text-align:right}
 .service-card:hover{background:var(--accent-wash)}
 .service-num{font-family:'Geist','Inter',sans-serif;font-style:italic;font-size:14px;color:var(--blue-deep);direction:ltr;text-align:left}
-.service-icon{width:52px;height:52px;border:1.5px solid var(--blue);display:flex;align-items:center;justify-content:center;color:var(--blue);margin-right:auto;border-radius:4px}
+.service-icon{width:52px;height:52px;border:1.5px solid var(--blue);display:flex;align-items:center;justify-content:center;color:var(--blue);margin-left:auto;border-radius:4px}
 .service-title{font-family:'Noto Naskh Arabic',serif;font-size:24px;font-weight:700;line-height:1.35}
 .service-desc{color:var(--ink-mute);font-size:14px;flex-grow:1;line-height:1.8}
 .service-cta{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--blue);padding-top:16px;border-top:1px solid var(--hairline)}
@@ -123,8 +123,8 @@ img,svg{display:block}
 .approach-head{border-color:rgba(255,255,255,.15)}
 .approach-head p{color:rgba(255,255,255,.65)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr)}
-.step{padding:32px 24px 32px 24px;border-left:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:16px;text-align:right}
-.step:first-child{border-left:none;padding-left:0}
+.step{padding:32px 24px 32px 24px;border-right:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:16px;text-align:right}
+.step:first-child{border-right:none;padding-right:0}
 .step-num{font-family:'Geist','Inter',sans-serif;font-style:italic;font-size:60px;color:var(--orange);line-height:1;direction:ltr;text-align:right}
 .step-title{font-family:'Noto Naskh Arabic',serif;font-size:22px;font-weight:700}
 .step-desc{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.7}
@@ -264,7 +264,9 @@ footer{background:var(--ink);color:#fff;margin-top:60px}
   .hero h1{font-size:clamp(40px,12vw,68px)}
   .services-grid{grid-template-columns:1fr}
   .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2n+1){border-right:none}
   .steps{grid-template-columns:1fr 1fr;gap:40px}
+  .step:nth-child(2n+1){border-right:none}
   .clients-grid{grid-template-columns:repeat(2,1fr)}
   .leaders{grid-template-columns:1fr}
   .cta-band{grid-template-columns:1fr;gap:40px;padding:50px 32px}
@@ -272,6 +274,7 @@ footer{background:var(--ink);color:#fff;margin-top:60px}
   .field-row{grid-template-columns:1fr}
   .values-grid{grid-template-columns:1fr}
   .service-detail{grid-template-columns:1fr;gap:40px}
+  .statements-sidebar{position:relative;top:auto}
 }
 </style>
 </head>
@@ -293,7 +296,7 @@ footer{background:var(--ink);color:#fff;margin-top:60px}
     <div class="nav-actions">
       <div class="lang-switch">
         <a href="index.html">EN</a>
-        <a href="FlexiStart-ar.html" class="active">عر</a>
+        <a href="FlexiStart-ar.html" class="active">العربية</a>
       </div>
       <a href="#/contact" class="nav-cta">
         اطلب عرضاً
@@ -314,7 +317,7 @@ footer{background:var(--ink);color:#fff;margin-top:60px}
   <div class="mobile-menu-footer">
     <div class="lang-switch">
       <a href="index.html">EN</a>
-      <a href="FlexiStart-ar.html" class="active">عر</a>
+      <a href="FlexiStart-ar.html" class="active">العربية</a>
     </div>
     <a href="#/contact" class="nav-cta" id="mobileMenuCta">اطلب عرضاً
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M9 3L3 9M3 9h5M3 9V4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -366,7 +369,7 @@ footer{background:var(--ink);color:#fff;margin-top:60px}
         <span>مرخصة في المملكة العربية السعودية · متوافقة مع هيئة الزكاة</span>
         <span class="lang-switch" style="border-color:rgba(255,255,255,0.15);">
           <a href="index.html" style="color:rgba(255,255,255,0.5);">EN</a>
-          <a href="FlexiStart-ar.html" class="active" style="background:var(--blue);color:#fff;">عر</a>
+          <a href="FlexiStart-ar.html" class="active" style="background:var(--blue);color:#fff;">العربية</a>
         </span>
       </span>
     </div>
@@ -428,7 +431,7 @@ views.home=()=>`
     </div>
 
     <div style="margin-top:72px;display:flex;flex-direction:column;gap:24px;">
-      <div class="hero-visual" style="aspect-ratio:16/7;background-image:url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80&fit=crop');">
+      <div class="hero-visual" style="aspect-ratio:16/9;background-image:url('https://images.unsplash.com/photo-1663900108404-a05e8bf82cda?w=1600&q=80&fit=crop');background-size:cover;background-position:center;">
         <span class="hero-visual-tag" style="background:var(--teal);color:#fff;">الفريق</span>
       </div>
       <div style="padding-top:24px;border-top:1px solid var(--hairline);">
@@ -470,9 +473,9 @@ views.home=()=>`
     </div>
 
     <div class="services-grid">
-      ${sc('01','التوظيف التقني','من المطورين المبتدئين إلى كبار المهندسين المعماريين — نستقطب ونُقيّم ونوظّف كفاءات تقنية على عقود مرنة تتناسب مع جداولك وميزانيتك.',iconPeople)}
-      ${sc('02','الاستعانة بمصادر خارجية','سلّم لنا مشاريعك الرقمية كاملاً لفرقنا المُدارة. نطاق محدد، سعر ثابت، ومسؤولية كاملة مع إدارة مشاريع محلية.',iconLedger)}
-      ${sc('03','الاستشارات التقنية','استشارات تقنية استراتيجية وتطبيقية — من هندسة السحابة وخرائط التحول الرقمي إلى تدقيق الأمن السيبراني واختيار نظام ERP.',iconPassport)}
+      ${sc('٠١','التوظيف التقني','من المطورين المبتدئين إلى كبار المهندسين المعماريين — نستقطب ونُقيّم ونوظّف كفاءات تقنية على عقود مرنة تتناسب مع جداولك وميزانيتك.',iconPeople)}
+      ${sc('٠٢','الاستعانة بمصادر خارجية','سلّم لنا مشاريعك الرقمية كاملاً لفرقنا المُدارة. نطاق محدد، سعر ثابت، ومسؤولية كاملة مع إدارة مشاريع محلية.',iconLedger)}
+      ${sc('٠٣','الاستشارات التقنية','استشارات تقنية استراتيجية وتطبيقية — من هندسة السحابة وخرائط التحول الرقمي إلى تدقيق الأمن السيبراني واختيار نظام ERP.',iconPassport)}
     </div>
   </section>
 </div>
@@ -487,10 +490,10 @@ views.home=()=>`
       <p>الانضمام إلى فليكسي ستارت يستغرق أسبوعين فقط. بعدها، إيقاع شهري منتظم يضمن بقاء فريقك مكتملاً ومشاريعك تسير في الوقت المحدد.</p>
     </div>
     <div class="steps">
-      ${step('01','الاستكشاف','جلسة عمل مع مديرك التقني لتحديد المتطلبات والفجوات في المهارات والجداول الزمنية.')}
-      ${step('02','المطابقة','نعدّ لك قائمة مختصرة من المرشحين المُقيَّمين أو تكوينات الفريق خلال 5 أيام عمل.')}
-      ${step('03','الانطلاق','الكفاءة منضمة وجاهزة للعمل، عادةً خلال 2-3 أسابيع من الموافقة.')}
-      ${step('04','التطور','لقاءات شهرية تغطي الأداء واحتياجات التوسع والتغييرات في المشهد التقني.')}
+      ${step('٠١','الاستكشاف','جلسة عمل مع مديرك التقني لتحديد المتطلبات والفجوات في المهارات والجداول الزمنية.')}
+      ${step('٠٢','المطابقة','نعدّ لك قائمة مختصرة من المرشحين المُقيَّمين أو تكوينات الفريق خلال 5 أيام عمل.')}
+      ${step('٠٣','الانطلاق','الكفاءة منضمة وجاهزة للعمل، عادةً خلال 2-3 أسابيع من الموافقة.')}
+      ${step('٠٤','التطور','لقاءات شهرية تغطي الأداء واحتياجات التوسع والتغييرات في المشهد التقني.')}
     </div>
   </div>
 </section>
@@ -540,7 +543,7 @@ views.home=()=>`
 function sc(num,title,desc,icon){return`<a href="#/services" class="service-card">
   <div style="display:flex;justify-content:space-between;align-items:flex-start;">
     <div class="service-icon">${icon}</div>
-    <span class="service-num">№${num}</span>
+    <span class="service-num">${num}</span>
   </div>
   <div class="service-title">${title}</div>
   <div class="service-desc">${desc}</div>
@@ -554,17 +557,17 @@ const iconPassport=`<svg width="28" height="28" viewBox="0 0 28 28" fill="none">
 views.corporate=()=>`
 <div class="page">
   <section class="page-hero">
-    <span class="page-crumb">الشركة · البيانات التأسيسية №001</span>
+    <span class="page-crumb">الشركة · البيانات التأسيسية ٠٠١</span>
     <h1>شركة بُنيت من أجل <span class="accent">الشراكة الدائمة.</span></h1>
     <p style="max-width:640px;margin-top:24px;color:var(--ink-2);font-size:17px;line-height:1.8;">تأسست فليكسي ستارت لتجعل الوصول إلى كفاءات تقنية في المملكة العربية السعودية أمراً سهلاً — بإزالة عقبات التوظيف حتى تتفرغ الفرق القيادية للمنتج والسوق والمهمة.</p>
   </section>
 
   <section class="statements">
     <aside class="statements-sidebar" id="stmtSide">
-      <button class="statement-tab active" data-s="mission"><span>المهمة</span><span class="num">01</span></button>
-      <button class="statement-tab" data-s="vision"><span>الرؤية</span><span class="num">02</span></button>
-      <button class="statement-tab" data-s="values"><span>القيم</span><span class="num">03</span></button>
-      <button class="statement-tab" data-s="commitment"><span>الالتزام</span><span class="num">04</span></button>
+      <button class="statement-tab active" data-s="mission"><span>المهمة</span><span class="num">٠١</span></button>
+      <button class="statement-tab" data-s="vision"><span>الرؤية</span><span class="num">٠٢</span></button>
+      <button class="statement-tab" data-s="values"><span>القيم</span><span class="num">٠٣</span></button>
+      <button class="statement-tab" data-s="commitment"><span>الالتزام</span><span class="num">٠٤</span></button>
     </aside>
     <div>
       <article class="statement-card" id="stmt-mission">
@@ -586,12 +589,12 @@ views.corporate=()=>`
         <span class="eyebrow"><span class="dot"></span>القيم</span>
         <h3>أربعة مبادئ. <span class="accent">بلا استثناء.</span></h3>
         <div class="values-grid">
-          <div class="value"><div class="value-num">№01</div><div class="value-title">المرونة</div><div class="value-desc">تتغير احتياجات الأعمال. نماذج تعاقدنا تتكيف دون عقوبات أو احتكاكات.</div></div>
-          <div class="value"><div class="value-num">№02</div><div class="value-title">الدقة</div><div class="value-desc">نطابق أكثر من مجرد سيرة ذاتية. المهارات والثقافة والتوقيت وأسلوب العمل كلها تهم.</div></div>
-          <div class="value"><div class="value-num">№03</div><div class="value-title">القرب</div><div class="value-desc">مستشار بالاسم، متاح عبر واتساب، يعرف حزمتك التقنية وفريقك جيداً.</div></div>
-          <div class="value"><div class="value-num">№04</div><div class="value-title">الشراكة</div><div class="value-desc">نحتفظ بعملائنا لسنوات لا لصفقات. الاستبقاء هو مؤشر أدائنا الحقيقي.</div></div>
-          <div class="value"><div class="value-num">№05</div><div class="value-title">اللغة البسيطة</div><div class="value-desc">التقنية معقدة. نصائحنا ليست كذلك. نترجم دائماً.</div></div>
-          <div class="value"><div class="value-num">№06</div><div class="value-title">المكان</div><div class="value-desc">نحن قائمون في المملكة، مرخَّصون بها، ويقودنا سعوديون. جذورنا تحدد نصائحنا.</div></div>
+          <div class="value"><div class="value-num">٠١</div><div class="value-title">المرونة</div><div class="value-desc">تتغير احتياجات الأعمال. نماذج تعاقدنا تتكيف دون عقوبات أو احتكاكات.</div></div>
+          <div class="value"><div class="value-num">٠٢</div><div class="value-title">الدقة</div><div class="value-desc">نطابق أكثر من مجرد سيرة ذاتية. المهارات والثقافة والتوقيت وأسلوب العمل كلها تهم.</div></div>
+          <div class="value"><div class="value-num">٠٣</div><div class="value-title">القرب</div><div class="value-desc">مستشار بالاسم، متاح عبر واتساب، يعرف حزمتك التقنية وفريقك جيداً.</div></div>
+          <div class="value"><div class="value-num">٠٤</div><div class="value-title">الشراكة</div><div class="value-desc">نحتفظ بعملائنا لسنوات لا لصفقات. الاستبقاء هو مؤشر أدائنا الحقيقي.</div></div>
+          <div class="value"><div class="value-num">٠٥</div><div class="value-title">اللغة البسيطة</div><div class="value-desc">التقنية معقدة. نصائحنا ليست كذلك. نترجم دائماً.</div></div>
+          <div class="value"><div class="value-num">٠٦</div><div class="value-title">المكان</div><div class="value-desc">نحن قائمون في المملكة، مرخَّصون بها، ويقودنا سعوديون. جذورنا تحدد نصائحنا.</div></div>
         </div>
       </article>
 
@@ -632,35 +635,35 @@ function ldr(name,role,img){return`<div><div class="leader-visual" style="backgr
 views.services=()=>`
 <div class="page">
   <section class="page-hero">
-    <span class="page-crumb">الخدمات والحلول · №002</span>
+    <span class="page-crumb">الخدمات والحلول · ٠٠٢</span>
     <h1>كل شيء من <span class="accent">الملخص</span> حتى <span class="accent">التسليم.</span></h1>
     <p style="max-width:700px;margin-top:24px;color:var(--ink-2);font-size:17px;line-height:1.8;">ثلاثة تخصصات متكاملة بالكامل. تعاقد على واحد — أو دعنا ندير العمود الفقري التقني لكيانك السعودي كاملاً بعقد شهري واحد.</p>
   </section>
 
   <section class="services-page">
-    ${sd('01','التوظيف التقني','اكتساب مواهب تقنية شاملة لفرق قائمة في المملكة من أي حجم. نصبح محرك توظيف تقني خاص بك — من الاستقطاب والتقييم حتى الإدماج والإدارة المستمرة.',[
-      ['01','استقطاب المرشحين','بحث نشط في شبكة مواهبنا المنتقاة من 12,000+ متخصص تقني سعودي وغير سعودي.'],
-      ['02','التقييم التقني','تقييمات تقنية منظمة وتحقق من المراجع ومقابلات الملاءمة الثقافية.'],
-      ['03','إدارة العقود','صياغة عقود العمل وNDA والامتثال لقانون العمل السعودي.'],
-      ['04','دعم الإدماج','جاهزية اليوم الأول وتنسيق المعدات ودمج الفريق.'],
-      ['05','تتبع الأداء','مراجعات KPI شهرية وقياس رضا الكفاءات الموظفة.'],
-      ['06','ضمان الاستبدال','استبدال خلال 30 يوماً دون أسئلة إذا لم يلبِ التوظيف التوقعات.']
+    ${sd('٠١','التوظيف التقني','اكتساب مواهب تقنية شاملة لفرق قائمة في المملكة من أي حجم. نصبح محرك توظيف تقني خاص بك — من الاستقطاب والتقييم حتى الإدماج والإدارة المستمرة.',[
+      ['٠١','استقطاب المرشحين','بحث نشط في شبكة مواهبنا المنتقاة من 12,000+ متخصص تقني سعودي وغير سعودي.'],
+      ['٠٢','التقييم التقني','تقييمات تقنية منظمة وتحقق من المراجع ومقابلات الملاءمة الثقافية.'],
+      ['٠٣','إدارة العقود','صياغة عقود العمل وNDA والامتثال لقانون العمل السعودي.'],
+      ['٠٤','دعم الإدماج','جاهزية اليوم الأول وتنسيق المعدات ودمج الفريق.'],
+      ['٠٥','تتبع الأداء','مراجعات KPI شهرية وقياس رضا الكفاءات الموظفة.'],
+      ['٠٦','ضمان الاستبدال','استبدال خلال 30 يوماً دون أسئلة إذا لم يلبِ التوظيف التوقعات.']
     ])}
-    ${sd('02','الاستعانة بمصادر خارجية','سلّم مشاريعك الرقمية لفرقنا المُدارة. نطاق محدد، سعر ثابت، مسؤولية كاملة — ينفّذها مديرو مشاريع ومهندسون أقدام قائمون في المملكة.',[
-      ['01','تحديد النطاق','ورشة متطلبات وخريطة مراحل وعرض سعر ثابت خلال 5 أيام.'],
-      ['02','تشكيل الفريق','قائد أول + فريق متخصص من مجموعة مواهبنا المُقيَّمة.'],
-      ['03','التسليم الرشيق','تسليم قائم على السبرينت مع عروض توضيحية كل أسبوعين.'],
-      ['04','ضمان الجودة','QA مخصص في كل مرحلة — لا مفاجآت عند الإطلاق.'],
-      ['05','التسليم والتوثيق','توثيق كامل وتدريب ودعم 90 يوماً بعد الإطلاق مشمول.'],
-      ['06','خيار الاسترداد الشهري','التحول إلى فريق مُدار بعد المشروع للتطوير المستمر.']
+    ${sd('٠٢','الاستعانة بمصادر خارجية','سلّم مشاريعك الرقمية لفرقنا المُدارة. نطاق محدد، سعر ثابت، مسؤولية كاملة — ينفّذها مديرو مشاريع ومهندسون أقدام قائمون في المملكة.',[
+      ['٠١','تحديد النطاق','ورشة متطلبات وخريطة مراحل وعرض سعر ثابت خلال 5 أيام.'],
+      ['٠٢','تشكيل الفريق','قائد أول + فريق متخصص من مجموعة مواهبنا المُقيَّمة.'],
+      ['٠٣','التسليم الرشيق','تسليم قائم على السبرينت مع عروض توضيحية كل أسبوعين.'],
+      ['٠٤','ضمان الجودة','QA مخصص في كل مرحلة — لا مفاجآت عند الإطلاق.'],
+      ['٠٥','التسليم والتوثيق','توثيق كامل وتدريب ودعم 90 يوماً بعد الإطلاق مشمول.'],
+      ['٠٦','خيار الاسترداد الشهري','التحول إلى فريق مُدار بعد المشروع للتطوير المستمر.']
     ])}
-    ${sd('03','الاستشارات التقنية','استشارات تقنية استراتيجية وتطبيقية — من ترحيل السحابة وخرائط التحول الرقمي إلى تدقيق الأمن السيبراني وتقييمات جاهزية الذكاء الاصطناعي.',[
-      ['01','هندسة السحابة','تخطيط الترحيل إلى AWS وAzure وGCP والإشراف على التنفيذ.'],
-      ['02','الأمن السيبراني','تقييمات الثغرات وتصميم السياسات واستشارات امتثال هيئة الاتصالات.'],
-      ['03','التحول الرقمي','رقمنة العمليات الشاملة ودعم إدارة التغيير.'],
-      ['04','أنظمة ERP والمؤسسة','دعم اختيار SAP وOracle وMicrosoft Dynamics وتحديد النطاق والطرح.'],
-      ['05','استراتيجية الذكاء الاصطناعي والبيانات','تقييم الجاهزية وتحديد أولويات حالات الاستخدام واختيار الموردين.'],
-      ['06','استشارات CTO','خدمة CTO جزئي للشركات الناشئة التي تفتقر إلى قيادة تقنية بدوام كامل.']
+    ${sd('٠٣','الاستشارات التقنية','استشارات تقنية استراتيجية وتطبيقية — من ترحيل السحابة وخرائط التحول الرقمي إلى تدقيق الأمن السيبراني وتقييمات جاهزية الذكاء الاصطناعي.',[
+      ['٠١','هندسة السحابة','تخطيط الترحيل إلى AWS وAzure وGCP والإشراف على التنفيذ.'],
+      ['٠٢','الأمن السيبراني','تقييمات الثغرات وتصميم السياسات واستشارات امتثال هيئة الاتصالات.'],
+      ['٠٣','التحول الرقمي','رقمنة العمليات الشاملة ودعم إدارة التغيير.'],
+      ['٠٤','أنظمة ERP والمؤسسة','دعم اختيار SAP وOracle وMicrosoft Dynamics وتحديد النطاق والطرح.'],
+      ['٠٥','استراتيجية الذكاء الاصطناعي والبيانات','تقييم الجاهزية وتحديد أولويات حالات الاستخدام واختيار الموردين.'],
+      ['٠٦','استشارات CTO','خدمة CTO جزئي للشركات الناشئة التي تفتقر إلى قيادة تقنية بدوام كامل.']
     ])}
   </section>
 
@@ -694,7 +697,7 @@ function sd(num,title,desc,feats){return`<div class="service-detail">
 views.clients=()=>`
 <div class="page">
   <section class="page-hero">
-    <span class="page-crumb">العملاء · №003</span>
+    <span class="page-crumb">العملاء · ٠٠٣</span>
     <h1>فرق نفخر بـ<span class="accent">تمكينها.</span></h1>
     <p style="max-width:680px;margin-top:24px;color:var(--ink-2);font-size:17px;line-height:1.8;">محفظة تضم 250+ عقداً نشطاً — من الشركات الناشئة الممولة والجهات الحكومية إلى الشركات متعددة الجنسيات الساعية إلى توسيع بصمتها التقنية السعودية.</p>
   </section>
@@ -727,14 +730,14 @@ views.clients=()=>`
       <p>المعرفة التقنية الخاصة بالقطاع مهمة — اختيارات التقنية ومتطلبات الأمان والتكامل تختلف. مستشارونا متخصصون.</p>
     </div>
     <div class="sector-list">
-      ${sr('01','التقنية والبرمجيات كخدمة','62 عميل')}
-      ${sr('02','الرعاية الصحية وعلوم الحياة','28 عميل')}
-      ${sr('03','الطاقة والطاقة المتجددة','19 عميل')}
-      ${sr('04','الخدمات المالية والتقنية المالية','45 عميل')}
-      ${sr('05','اللوجستيات وسلاسل الإمداد','22 عميل')}
-      ${sr('06','الحكومة والمدن الذكية','31 عميل')}
-      ${sr('07','التجزئة والتجارة الإلكترونية','27 عميل')}
-      ${sr('08','التعليم والتعليم الرقمي','16 عميل')}
+      ${sr('٠١','التقنية والبرمجيات كخدمة','62 عميل')}
+      ${sr('٠٢','الرعاية الصحية وعلوم الحياة','28 عميل')}
+      ${sr('٠٣','الطاقة والطاقة المتجددة','19 عميل')}
+      ${sr('٠٤','الخدمات المالية والتقنية المالية','45 عميل')}
+      ${sr('٠٥','اللوجستيات وسلاسل الإمداد','22 عميل')}
+      ${sr('٠٦','الحكومة والمدن الذكية','31 عميل')}
+      ${sr('٠٧','التجزئة والتجارة الإلكترونية','27 عميل')}
+      ${sr('٠٨','التعليم والتعليم الرقمي','16 عميل')}
     </div>
   </section>
 </div>
@@ -782,7 +785,7 @@ function sr(n,name,count){return`<div class="sector"><span class="sector-num">${
 views.contact=()=>`
 <div class="page">
   <section class="page-hero">
-    <span class="page-crumb">تواصل معنا · №004</span>
+    <span class="page-crumb">تواصل معنا · ٠٠٤</span>
     <h1>لنجري <span class="accent">محادثة حقيقية.</span></h1>
     <p style="max-width:640px;margin-top:24px;color:var(--ink-2);font-size:17px;line-height:1.8;">شارك ببعض التفاصيل وسيرد عليك مستشار خلال يوم عمل واحد بملخص كفاءات أو موعد اجتماع — أيهما تفضل.</p>
   </section>
