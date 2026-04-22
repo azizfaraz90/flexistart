@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>فليكسي ستارت — خدمات التوظيف التقني المرن في المملكة العربية السعودية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Geist:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ink:#1A2332;--ink-2:#2D3A4A;--ink-mute:#6B7A8D;
+  --bg:#FFFFFF;--bg-2:#F0F7FF;--sand:#E3F0FF;--hairline:#D0DFF0;
+  --blue:#1E6FC8;--blue-deep:#145299;--teal:#00A896;--teal-deep:#007A6E;
+  --orange:#F47B20;--orange-deep:#C95E0A;
+  --accent:#1E6FC8;--accent-wash:#E8F2FF;--charcoal:#0D1520;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Cairo','Noto Naskh Arabic',sans-serif;-webkit-font-smoothing:antialiased;direction:rtl;font-size:16px;line-height:1.7}
+body{background-image:radial-gradient(1200px 600px at 20% -10%,rgba(30,111,200,0.05),transparent 60%),radial-gradient(900px 500px at 110% 40%,rgba(0,168,150,0.04),transparent 60%)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img,svg{display:block}
+.naskh{font-family:'Noto Naskh Arabic',serif}
+.eyebrow{font-family:'Cairo',sans-serif;font-size:12px;color:var(--ink-mute);font-weight:600;letter-spacing:0}
+.eyebrow .dot{display:inline-block;width:6px;height:6px;background:var(--teal);border-radius:50%;margin-left:10px;vertical-align:middle}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.nav.scrolled{border-color:var(--hairline);background:rgba(255,255,255,0.97)}
+.nav-inner{max-width:1360px;margin:0 auto;padding:8px 40px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo img{height:100px;width:auto}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-link{position:relative;font-size:14px;font-weight:600;color:var(--ink-2);padding:10px 16px;border-radius:999px;transition:all .2s}
+.nav-link:hover{color:var(--ink);background:rgba(30,111,200,0.05)}
+.nav-link.active{color:var(--blue)}
+.nav-link.active::before{content:'';position:absolute;right:16px;left:16px;bottom:4px;height:2px;background:linear-gradient(90deg,var(--blue),var(--teal))}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;padding:11px 20px;border-radius:999px;font-size:13px;font-weight:700;transition:all .2s;font-family:'Cairo',sans-serif}
+.nav-cta:hover{opacity:0.9;transform:translateY(-1px);box-shadow:0 4px 20px rgba(30,111,200,0.3)}
+.lang-switch{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--hairline);border-radius:999px;padding:4px;font-size:12px;font-weight:600;font-family:'JetBrains Mono',monospace}
+.lang-switch a{padding:5px 10px;border-radius:999px;transition:all .2s;color:var(--ink-mute)}
+.lang-switch a.active{background:var(--blue);color:#fff}
+.lang-switch a:hover:not(.active){color:var(--ink);background:rgba(30,111,200,0.07)}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;width:36px;height:36px;align-items:center;justify-content:center;border-radius:8px}
+.hamburger span{display:block;width:20px;height:1.5px;background:var(--ink);transition:all 0.3s}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:40;background:rgba(255,255,255,0.98);padding:100px 40px 40px;flex-direction:column;gap:4px}
+.mobile-menu.open{display:flex}
+.mobile-menu .nav-link{font-size:20px;padding:16px;border-radius:12px}
+.mobile-menu-footer{margin-top:auto;display:flex;flex-direction:column;gap:16px}
+
+/* PAGE */
+.page{max-width:1360px;margin:0 auto;padding:0 40px}
+.page-wrap{opacity:0;transform:translateY(12px);animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-size:14px;font-weight:700;transition:all .2s;cursor:pointer;font-family:'Cairo',sans-serif}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff}
+.btn-primary:hover{opacity:0.9;transform:translateY(-1px);box-shadow:0 6px 24px rgba(30,111,200,0.3)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--hairline)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue);background:var(--accent-wash)}
+
+/* HERO */
+.hero{padding:80px 0 100px}
+.hero-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px;padding-bottom:20px;border-bottom:1px solid var(--hairline);font-size:12px;color:var(--ink-mute);font-weight:500}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:end}
+.hero h1{font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:clamp(46px,6.5vw,88px);line-height:1.2;color:var(--ink)}
+.hero h1 .accent{color:var(--blue)}
+.hero h1 .teal{color:var(--teal)}
+.hero-lede{font-size:17px;color:var(--ink-2);line-height:1.8;max-width:440px;margin-bottom:32px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{margin-top:80px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+.stat{padding:28px 24px 28px 24px;border-left:1px solid var(--hairline)}
+.stat:first-child{border-left:none;padding-left:0}
+.stat-num{font-family:'Geist','Inter',sans-serif;font-size:48px;line-height:1;font-weight:400;letter-spacing:-.02em;direction:ltr;text-align:right}
+.stat-num .unit{font-size:22px;color:var(--teal)}
+.stat-label{margin-top:10px;font-size:13px;color:var(--ink-mute)}
+
+/* Visual */
+.hero-visual{position:relative;background:linear-gradient(180deg,var(--sand),var(--bg-2));border:1px solid var(--hairline);overflow:hidden;border-radius:4px}
+.hero-visual::after{content:'';position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(0deg,rgba(26,35,50,0.12),transparent)}
+.hero-visual-caption{position:absolute;right:20px;bottom:20px;left:20px;font-family:'Noto Naskh Arabic',serif;font-style:italic;font-size:20px;color:var(--ink);line-height:1.3;z-index:1}
+.hero-visual-tag{position:absolute;top:16px;left:16px;background:var(--ink);color:#fff;font-family:'Cairo',sans-serif;font-size:10px;padding:6px 10px;letter-spacing:0.04em;border-radius:2px}
+
+/* MARQUEE */
+.marquee{border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);overflow:hidden;padding:22px 0;background:var(--bg)}
+.marquee-track{display:flex;gap:60px;white-space:nowrap;animation:scrollRTL 40s linear infinite;font-family:'Noto Naskh Arabic',serif;font-size:20px;color:var(--ink-2)}
+.marquee-track span{display:inline-flex;align-items:center;gap:60px}
+.marquee-track .sep{color:var(--teal)}
+@keyframes scrollRTL{to{transform:translateX(50%)}}
+
+/* SECTIONS */
+.section{padding:120px 0}
+.section-head{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:end;margin-bottom:64px;padding-bottom:32px;border-bottom:1px solid var(--hairline)}
+.section-head h2{font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:clamp(34px,4.5vw,58px);line-height:1.3}
+.section-head h2 .accent{color:var(--blue)}
+.section-head p{max-width:520px;color:var(--ink-2);font-size:15px;line-height:1.8}
+
+/* SERVICES GRID */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hairline);border:1px solid var(--hairline)}
+.service-card{background:var(--bg);padding:40px 32px 32px;display:flex;flex-direction:column;gap:20px;min-height:360px;transition:background .3s;cursor:pointer;text-align:right}
+.service-card:hover{background:var(--accent-wash)}
+.service-num{font-family:'Geist','Inter',sans-serif;font-style:italic;font-size:14px;color:var(--blue-deep);direction:ltr;text-align:left}
+.service-icon{width:52px;height:52px;border:1.5px solid var(--blue);display:flex;align-items:center;justify-content:center;color:var(--blue);margin-right:auto;border-radius:4px}
+.service-title{font-family:'Noto Naskh Arabic',serif;font-size:24px;font-weight:700;line-height:1.35}
+.service-desc{color:var(--ink-mute);font-size:14px;flex-grow:1;line-height:1.8}
+.service-cta{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--blue);padding-top:16px;border-top:1px solid var(--hairline)}
+
+/* APPROACH */
+.approach{background:var(--ink);color:#fff;margin:60px 0}
+.approach-inner{max-width:1360px;margin:0 auto;padding:100px 40px}
+.approach .eyebrow{color:rgba(255,255,255,0.4)}
+.approach h2{color:#fff}
+.approach h2 .accent{color:var(--teal)}
+.approach-head{border-color:rgba(255,255,255,.15)}
+.approach-head p{color:rgba(255,255,255,.65)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr)}
+.step{padding:32px 24px 32px 24px;border-left:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:16px;text-align:right}
+.step:first-child{border-left:none;padding-left:0}
+.step-num{font-family:'Geist','Inter',sans-serif;font-style:italic;font-size:60px;color:var(--orange);line-height:1;direction:ltr;text-align:right}
+.step-title{font-family:'Noto Naskh Arabic',serif;font-size:22px;font-weight:700}
+.step-desc{color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.7}
+
+/* TWO-UP */
+.two-up{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:120px 0}
+.two-up-visual{aspect-ratio:1/1;background:linear-gradient(180deg,var(--sand),var(--bg-2));border:1px solid var(--hairline);position:relative;border-radius:4px;overflow:hidden}
+.two-up h3{font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:42px;line-height:1.35;margin:16px 0 20px}
+.two-up h3 .accent{color:var(--blue)}
+.two-up p{color:var(--ink-2);font-size:15.5px;margin-bottom:14px;max-width:520px;line-height:1.8}
+.check-list{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.check-list li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px}
+.check-list li::before{content:'';width:16px;height:16px;flex-shrink:0;margin-top:4px;background:var(--teal);clip-path:polygon(0 50%,40% 100%,100% 0%,40% 80%)}
+
+/* CTA BAND */
+.cta-band{padding:80px 60px;margin:60px auto;max-width:1360px;background:linear-gradient(135deg,var(--accent-wash),var(--bg-2));border:1px solid var(--hairline);display:grid;grid-template-columns:1.2fr .8fr;gap:80px;align-items:center;border-radius:4px}
+.cta-band h3{font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:38px;line-height:1.3}
+.cta-band h3 .accent{color:var(--blue)}
+.cta-band p{color:var(--ink-2);font-size:15px;margin:12px 0 28px;max-width:460px;line-height:1.8}
+
+/* PAGE HERO */
+.page-hero{padding:80px 0 60px;border-bottom:1px solid var(--hairline);margin-bottom:60px}
+.page-crumb{font-family:'Cairo',sans-serif;font-size:11px;letter-spacing:0.06em;color:var(--ink-mute)}
+.page-hero h1{font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:clamp(40px,6vw,82px);line-height:1.2;margin-top:24px}
+.page-hero h1 .accent{color:var(--blue)}
+
+/* STATEMENTS */
+.statements{display:grid;grid-template-columns:220px 1fr;gap:80px;padding:0 0 80px}
+.statements-sidebar{position:sticky;top:80px;height:fit-content}
+.statement-tab{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 0;border-bottom:1px solid var(--hairline);font-size:14px;font-weight:600;color:var(--ink-mute);transition:all .2s;cursor:pointer}
+.statement-tab:hover{color:var(--ink)}
+.statement-tab.active{color:var(--blue);font-weight:700}
+.statement-tab .num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mute)}
+.statement-card{padding:60px 0;border-bottom:1px solid var(--hairline)}
+.statement-card h3{font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:38px;line-height:1.3;margin:16px 0 24px}
+.statement-card h3 .accent{color:var(--blue)}
+.statement-card p{color:var(--ink-2);font-size:15.5px;line-height:1.8;margin-bottom:16px;max-width:640px}
+.statement-card .lede{font-size:18px;color:var(--ink);line-height:1.7;font-weight:500}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px}
+.value{padding:24px;background:var(--accent-wash);border-radius:4px}
+.value-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue);letter-spacing:0.1em;margin-bottom:10px}
+.value-title{font-family:'Noto Naskh Arabic',serif;font-size:22px;font-weight:700;margin-bottom:8px}
+.value-desc{font-size:13.5px;color:var(--ink-mute);line-height:1.7}
+
+/* LEADERSHIP */
+.leadership{padding:80px 0}
+.leaders{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+.leader-visual{aspect-ratio:3/4;background:linear-gradient(180deg,var(--sand),var(--bg-2));background-size:cover;background-position:center;border:1px solid var(--hairline);border-radius:4px}
+.leader-name{font-family:'Noto Naskh Arabic',serif;font-size:22px;font-weight:700;margin-top:16px}
+.leader-role{font-size:13px;color:var(--ink-mute);margin-top:4px}
+
+/* SERVICES PAGE */
+.services-page{display:flex;flex-direction:column;gap:0}
+.service-detail{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;padding:80px 0;border-bottom:1px solid var(--hairline)}
+.service-detail-left h3{font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:36px;line-height:1.3;margin:16px 0 20px}
+.service-detail-left p{color:var(--ink-2);font-size:15px;line-height:1.8;margin-bottom:32px}
+.service-features{display:flex;flex-direction:column;gap:0}
+.feat{display:grid;grid-template-columns:44px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--hairline)}
+.feat:last-child{border-bottom:none}
+.feat-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--teal);letter-spacing:0.1em;padding-top:2px;direction:ltr}
+.feat-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.feat-desc{font-size:13.5px;color:var(--ink-mute);line-height:1.7}
+
+/* CLIENTS */
+.clients-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hairline);border:1px solid var(--hairline)}
+.client-cell{background:var(--bg);padding:28px 24px;display:flex;flex-direction:column;gap:8px;transition:background .2s}
+.client-cell:hover{background:var(--accent-wash)}
+.client-sector{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal)}
+.client-name{font-family:'Noto Naskh Arabic',serif;font-size:20px;font-weight:700}
+.client-note{font-size:12.5px;color:var(--ink-mute)}
+.sectors{padding:80px 0}
+.sector-list{display:flex;flex-direction:column}
+.sector{display:grid;grid-template-columns:44px 1fr auto;gap:24px;padding:20px 0;border-bottom:1px solid var(--hairline);align-items:center;transition:background .2s}
+.sector-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mute);direction:ltr}
+.sector-name{font-size:17px;font-weight:600}
+.sector-count{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal);direction:ltr}
+
+/* TESTIMONIAL */
+.testimonial{background:var(--ink);color:#fff;padding:100px 40px;margin:60px 0}
+.testimonial-inner{max-width:900px;margin:0 auto;text-align:center}
+.testimonial-quote{font-family:'Noto Naskh Arabic',serif;font-size:clamp(20px,3vw,32px);font-weight:400;line-height:1.6;color:rgba(255,255,255,.92)}
+.testimonial-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:32px;font-size:12.5px;color:rgba(255,255,255,.5)}
+.testimonial-meta .name{color:rgba(255,255,255,.85);font-weight:700}
+.mark{color:var(--teal);font-family:'Noto Naskh Arabic',serif;font-size:1.4em}
+.testi-nav{display:flex;justify-content:center;gap:8px;margin-top:40px}
+.testi-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .3s;cursor:pointer}
+.testi-dot.active{background:var(--teal);width:24px;border-radius:4px}
+
+/* CONTACT */
+.contact-page{padding:0 0 80px}
+.contact-grid{display:grid;grid-template-columns:1fr 340px;gap:80px}
+.contact-form{display:flex;flex-direction:column;gap:24px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:12px;font-weight:700;letter-spacing:0.04em;color:var(--ink-mute)}
+.field input,.field select,.field textarea{background:var(--bg);border:1.5px solid var(--hairline);padding:12px 16px;font-family:'Cairo',sans-serif;font-size:14px;color:var(--ink);border-radius:6px;transition:border-color .2s;outline:none;direction:rtl}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
+.field textarea{min-height:120px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 16px;border-radius:999px;border:1.5px solid var(--hairline);font-size:13px;font-weight:600;color:var(--ink-mute);transition:all .2s;cursor:pointer;font-family:'Cairo',sans-serif}
+.chip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.contact-info{display:flex;flex-direction:column;gap:0}
+.info-block{padding:28px 0;border-bottom:1px solid var(--hairline)}
+.info-block h4{font-family:'Noto Naskh Arabic',serif;font-size:18px;font-weight:700;margin-bottom:12px}
+.info-block p{font-size:14.5px;color:var(--ink-2);line-height:1.8}
+.info-block a{color:var(--blue)}
+.info-block a:hover{text-decoration:underline}
+.map-ph{height:280px;background:linear-gradient(135deg,var(--sand),var(--bg-2));border:1px solid var(--hairline);margin-top:60px;position:relative;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.map-lbl{font-family:'Cairo',sans-serif;font-size:10px;letter-spacing:0.08em;color:var(--ink-mute);position:absolute;top:20px;right:20px}
+.map-pin{width:20px;height:20px;background:var(--blue);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+
+/* FOOTER */
+footer{background:var(--ink);color:#fff;margin-top:60px}
+.footer-inner{max-width:1360px;margin:0 auto;padding:80px 40px 40px}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:60px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-brand h4{font-family:'Noto Naskh Arabic',serif;font-size:22px;font-weight:700;line-height:1.5;margin-bottom:16px}
+.footer-brand p{font-size:13.5px;color:rgba(255,255,255,.5);line-height:1.8}
+.footer-col h5{font-size:11px;font-weight:700;letter-spacing:0.06em;color:rgba(255,255,255,.4);margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-col ul li{font-size:14px;color:rgba(255,255,255,.65);line-height:1.5}
+.footer-col ul li a{color:rgba(255,255,255,.65);transition:color .2s}
+.footer-col ul li a:hover{color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:32px;font-family:'Cairo',sans-serif;font-size:11px;color:rgba(255,255,255,.3)}
+
+/* TOAST */
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:14px 24px;border-radius:999px;font-size:13.5px;display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:all .3s;z-index:100}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast .check{color:var(--teal);font-size:16px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-inner{padding:16px 20px}
+  .nav-links,.nav-actions>*:not(.hamburger){display:none}
+  .hamburger{display:flex}
+  .page{padding:0 20px}
+  .hero-grid,.section-head,.two-up,.contact-grid,.statements{grid-template-columns:1fr;gap:40px}
+  .hero h1{font-size:clamp(40px,12vw,68px)}
+  .services-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr 1fr;gap:40px}
+  .clients-grid{grid-template-columns:repeat(2,1fr)}
+  .leaders{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr;gap:40px;padding:50px 32px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px}
+  .field-row{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr}
+  .service-detail{grid-template-columns:1fr;gap:40px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#/">
+      <img src="FlexiStart Logo.svg" alt="فليكسي ستارت" />
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a class="nav-link" href="#/" data-route="home">الرئيسية</a>
+      <a class="nav-link" href="#/corporate" data-route="corporate">الشركة</a>
+      <a class="nav-link" href="#/services" data-route="services">الخدمات</a>
+      <a class="nav-link" href="#/clients" data-route="clients">العملاء</a>
+      <a class="nav-link" href="#/contact" data-route="contact">تواصل معنا</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-switch">
+        <a href="index.html">EN</a>
+        <a href="FlexiStart-ar.html" class="active">عر</a>
+      </div>
+      <a href="#/contact" class="nav-cta">
+        اطلب عرضاً
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M9 3L3 9M3 9h5M3 9V4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="القائمة"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a class="nav-link" href="#/" data-route="home">الرئيسية</a>
+  <a class="nav-link" href="#/corporate" data-route="corporate">الشركة</a>
+  <a class="nav-link" href="#/services" data-route="services">الخدمات</a>
+  <a class="nav-link" href="#/clients" data-route="clients">العملاء</a>
+  <a class="nav-link" href="#/contact" data-route="contact">تواصل معنا</a>
+  <div class="mobile-menu-footer">
+    <div class="lang-switch">
+      <a href="index.html">EN</a>
+      <a href="FlexiStart-ar.html" class="active">عر</a>
+    </div>
+    <a href="#/contact" class="nav-cta" id="mobileMenuCta">اطلب عرضاً
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M9 3L3 9M3 9h5M3 9V4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+<main id="app"></main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="FlexiStart Logo.svg" alt="فليكسي ستارت" style="height: 100px; width: auto; margin-bottom: 20px;">
+        <h4>كفاءات تقنية مرنة — عند الطلب وبميزانية محددة.</h4>
+        <p>فليكسي ستارت شركة توظيف تقني واستشارات متخصصة في الرياض، تساعد شركات المملكة العربية السعودية على الوصول إلى أفضل الكفاءات التقنية بمرونة وكفاءة عالية.</p>
+      </div>
+      <div class="footer-col">
+        <h5>الخدمات</h5>
+        <ul>
+          <li><a href="#/services">التوظيف التقني</a></li>
+          <li><a href="#/services">الاستعانة بمصادر خارجية</a></li>
+          <li><a href="#/services">الاستشارات التقنية</a></li>
+          <li><a href="#/services">الفرق المُدارة</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>الشركة</h5>
+        <ul>
+          <li><a href="#/corporate">بياناتنا التأسيسية</a></li>
+          <li><a href="#/clients">العملاء والقطاعات</a></li>
+          <li><a href="#/contact">تواصل معنا</a></li>
+          <li><a href="#/contact">الوظائف</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>المقر الرئيسي — الرياض</h5>
+        <ul>
+          <li>طريق الأمير محمد بن عبدالعزيز<br/>حي الصحافة، مبنى 12<br/>الرياض 13321</li>
+          <li><a href="mailto:hello@flexistart.sa">hello@flexistart.sa</a></li>
+          <li><a href="tel:+966112345678" style="direction:ltr;display:inline-block;">+966 11 234 5678</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 فليكسي ستارت — السجل التجاري: 1010-YYYYYY</span>
+      <span style="display:flex;align-items:center;gap:20px;">
+        <span>مرخصة في المملكة العربية السعودية · متوافقة مع هيئة الزكاة</span>
+        <span class="lang-switch" style="border-color:rgba(255,255,255,0.15);">
+          <a href="index.html" style="color:rgba(255,255,255,0.5);">EN</a>
+          <a href="FlexiStart-ar.html" class="active" style="background:var(--blue);color:#fff;">عر</a>
+        </span>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><span class="check">✓</span><span id="toastMsg">تم الإرسال</span></div>
+
+<script>
+const app=document.getElementById('app');
+const navLinks=document.querySelectorAll('.nav-link');
+const nav=document.getElementById('nav');
+const AL='<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M9 3L3 9M3 9h5M3 9V4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function route(){
+  const hash=(location.hash||'#/').replace('#','');
+  let view='home';
+  if(hash.startsWith('/corporate'))view='corporate';
+  else if(hash.startsWith('/services'))view='services';
+  else if(hash.startsWith('/clients'))view='clients';
+  else if(hash.startsWith('/contact'))view='contact';
+  navLinks.forEach(a=>a.classList.toggle('active',a.dataset.route===view));
+  const html=views[view]();
+  app.innerHTML='<div class="page-wrap">'+html+'</div>';
+  window.scrollTo({top:0,behavior:'instant'});
+  setTimeout(bindDynamic,20);
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>8)});
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(window._toastT);
+  window._toastT=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+const views={};
+
+views.home=()=>`
+<div class="page">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1>
+          كفاءات تقنية،<br/>
+          <span class="accent">مُسلَّمة بمرونة</span><br/>
+          <span class="teal">وجاهزة دائماً.</span>
+        </h1>
+      </div>
+      <div>
+        <p class="hero-lede">فليكسي ستارت شريكك في التوظيف التقني والاستشارات للشركات العاملة والمتوسعة في المملكة العربية السعودية. نربطك بأفضل الكفاءات التقنية بشروط مرنة تتناسب مع نموك.</p>
+        <div class="hero-ctas">
+          <a href="#/services" class="btn btn-primary">استكشف الخدمات ${AL}</a>
+          <a href="#/contact" class="btn btn-ghost">احجز استشارة</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:72px;display:flex;flex-direction:column;gap:24px;">
+      <div class="hero-visual" style="aspect-ratio:16/7;background-image:url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80&fit=crop');">
+        <span class="hero-visual-tag" style="background:var(--teal);color:#fff;">الفريق</span>
+      </div>
+      <div style="padding-top:24px;border-top:1px solid var(--hairline);">
+        <span class="eyebrow"><span class="dot"></span>ما نفعله في جملة واحدة</span>
+        <p class="naskh" style="font-size:26px;line-height:1.5;margin-top:16px;max-width:560px;font-weight:500;">
+          نوفّر <em style="color:var(--blue)">كفاءات تقنية مرنة</em> لمشاريعك في المملكة — من مستشار واحد إلى فرق متكاملة مُدارة، بعقد شهري أو مشروع محدد.
+        </p>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">250<span class="unit">+</span></div><div class="stat-label">عقد عمل نشط</div></div>
+      <div class="stat"><div class="stat-num">1.2<span class="unit">ك</span></div><div class="stat-label">متخصص تقني تم توظيفه</div></div>
+      <div class="stat"><div class="stat-num">38</div><div class="stat-label">تخصصاً تقنياً مشمولاً</div></div>
+      <div class="stat"><div class="stat-num">97<span class="unit">%</span></div><div class="stat-label">معدل استبقاء العملاء</div></div>
+    </div>
+  </section>
+</div>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>
+      توظيف تقني <span class="sep">✦</span> مهندسو السحابة <span class="sep">✦</span> الأمن السيبراني <span class="sep">✦</span> DevOps <span class="sep">✦</span> علم البيانات <span class="sep">✦</span> فرق مُدارة <span class="sep">✦</span> استشارات SAP <span class="sep">✦</span> تطوير كامل <span class="sep">✦</span> الذكاء الاصطناعي <span class="sep">✦</span> إدارة المشاريع <span class="sep">✦</span>
+    </span>
+    <span>
+      توظيف تقني <span class="sep">✦</span> مهندسو السحابة <span class="sep">✦</span> الأمن السيبراني <span class="sep">✦</span> DevOps <span class="sep">✦</span> علم البيانات <span class="sep">✦</span> فرق مُدارة <span class="sep">✦</span> استشارات SAP <span class="sep">✦</span> تطوير كامل <span class="sep">✦</span> الذكاء الاصطناعي <span class="sep">✦</span> إدارة المشاريع <span class="sep">✦</span>
+    </span>
+  </div>
+</div>
+
+<div class="page">
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>الخدمات</span>
+        <h2 style="margin-top:20px">ثلاثة تخصصات،<br/><span class="accent">شريك واحد.</span></h2>
+      </div>
+      <p>كل مشروع في فليكسي ستارت يُقاد من مستشار أول ويُنفَّذ بفريق مخصص في الرياض. نذهب أعمق من وكالة توظيف عادية وأخف من شركة استشارات كبرى — مصمَّمون للسوق التقني السعودي.</p>
+    </div>
+
+    <div class="services-grid">
+      ${sc('01','التوظيف التقني','من المطورين المبتدئين إلى كبار المهندسين المعماريين — نستقطب ونُقيّم ونوظّف كفاءات تقنية على عقود مرنة تتناسب مع جداولك وميزانيتك.',iconPeople)}
+      ${sc('02','الاستعانة بمصادر خارجية','سلّم لنا مشاريعك الرقمية كاملاً لفرقنا المُدارة. نطاق محدد، سعر ثابت، ومسؤولية كاملة مع إدارة مشاريع محلية.',iconLedger)}
+      ${sc('03','الاستشارات التقنية','استشارات تقنية استراتيجية وتطبيقية — من هندسة السحابة وخرائط التحول الرقمي إلى تدقيق الأمن السيبراني واختيار نظام ERP.',iconPassport)}
+    </div>
+  </section>
+</div>
+
+<section class="approach">
+  <div class="approach-inner">
+    <div class="section-head approach-head">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>منهجيتنا</span>
+        <h2 style="margin-top:20px">إيقاع رباعي الخطوات،<br/>مبني لـ<span class="accent">التوسع السعودي.</span></h2>
+      </div>
+      <p>الانضمام إلى فليكسي ستارت يستغرق أسبوعين فقط. بعدها، إيقاع شهري منتظم يضمن بقاء فريقك مكتملاً ومشاريعك تسير في الوقت المحدد.</p>
+    </div>
+    <div class="steps">
+      ${step('01','الاستكشاف','جلسة عمل مع مديرك التقني لتحديد المتطلبات والفجوات في المهارات والجداول الزمنية.')}
+      ${step('02','المطابقة','نعدّ لك قائمة مختصرة من المرشحين المُقيَّمين أو تكوينات الفريق خلال 5 أيام عمل.')}
+      ${step('03','الانطلاق','الكفاءة منضمة وجاهزة للعمل، عادةً خلال 2-3 أسابيع من الموافقة.')}
+      ${step('04','التطور','لقاءات شهرية تغطي الأداء واحتياجات التوسع والتغييرات في المشهد التقني.')}
+    </div>
+  </div>
+</section>
+
+<div class="page">
+  <section class="two-up">
+    <div class="two-up-visual" style="background-image:url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80&fit=crop');"></div>
+    <div>
+      <span class="eyebrow"><span class="dot"></span>لماذا فليكسي ستارت</span>
+      <h3>جذور محلية، <span class="accent">خبرة عالمية.</span></h3>
+      <p>فريقنا المؤسس من خلفيات تقنية في الشركات الكبرى وبرامج التحول الرقمي الحكومية السعودية. هذا هو المعيار الذي نقدمه، مغلَّفاً بنموذج خدمة رشيق.</p>
+      <ul class="check-list">
+        <li>مستشار أول في كل عقد — لا فرق من المبتدئين فحسب.</li>
+        <li>فرق وتواصل ثنائي اللغة عربي وإنجليزي.</li>
+        <li>كفاءات مُقيَّمة مسبقاً بخبرة في السوق السعودي.</li>
+        <li>نماذج تعاقد مرنة — عقد أو استرداد شهري أو مشروع محدد.</li>
+        <li>معدل استجابة مضمون: 4 ساعات عمل بموجب SLA.</li>
+      </ul>
+      <div style="margin-top:32px;">
+        <a href="#/corporate" class="btn btn-ghost">اقرأ بياناتنا التأسيسية ${AL}</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="cta-band" style="margin:0 auto;max-width:1360px;padding:80px 60px;">
+  <div>
+    <span class="eyebrow"><span class="dot"></span>الخطوة التالية</span>
+    <h3 style="margin-top:16px">أخبرنا عن <span class="accent">بصمتك التقنية.</span></h3>
+    <p>سواء كنت بحاجة إلى متخصص واحد أو فريق هندسي كامل، سنعود إليك بملخص كفاءات وأسعار شفافة خلال 48 ساعة.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="#/contact" class="btn btn-primary">ابدأ محادثة ${AL}</a>
+      <a href="#/services" class="btn btn-ghost">استعرض نطاق الخدمات</a>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;flex-direction:column;gap:12px;border-right:1px solid var(--hairline);padding-right:40px;text-align:right;">
+      <span class="eyebrow">خط مباشر · مكتب الشريك</span>
+      <div class="naskh" style="font-size:32px;font-weight:400;line-height:1.1;direction:ltr;text-align:right;">+966 11 234 5678</div>
+      <div class="naskh" style="font-size:20px;color:var(--blue);">hello@flexistart.sa</div>
+      <div style="font-size:11px;letter-spacing:0.06em;color:var(--ink-mute);margin-top:12px;">الأحد – الخميس · 08:30 – 17:30</div>
+    </div>
+  </div>
+</section>
+`;
+
+function sc(num,title,desc,icon){return`<a href="#/services" class="service-card">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+    <div class="service-icon">${icon}</div>
+    <span class="service-num">№${num}</span>
+  </div>
+  <div class="service-title">${title}</div>
+  <div class="service-desc">${desc}</div>
+  <div class="service-cta">اعرف المزيد ${AL}</div>
+</a>`;}
+function step(num,title,desc){return`<div class="step"><div class="step-num">${num}</div><div class="step-title">${title}</div><div class="step-desc">${desc}</div></div>`;}
+const iconPeople=`<svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="1.3"/><circle cx="19" cy="11" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M3 22c0-3 3-5 7-5s7 2 7 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M17 19c4 0 7 1 8 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+const iconLedger=`<svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="5" y="4" width="18" height="20" stroke="currentColor" stroke-width="1.3"/><path d="M9 9h10M9 13h10M9 17h6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M5 4v20" stroke="currentColor" stroke-width="1.3"/></svg>`;
+const iconPassport=`<svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="5" y="3" width="18" height="22" stroke="currentColor" stroke-width="1.3"/><circle cx="14" cy="11" r="3.5" stroke="currentColor" stroke-width="1.3"/><path d="M10 19h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+
+views.corporate=()=>`
+<div class="page">
+  <section class="page-hero">
+    <span class="page-crumb">الشركة · البيانات التأسيسية №001</span>
+    <h1>شركة بُنيت من أجل <span class="accent">الشراكة الدائمة.</span></h1>
+    <p style="max-width:640px;margin-top:24px;color:var(--ink-2);font-size:17px;line-height:1.8;">تأسست فليكسي ستارت لتجعل الوصول إلى كفاءات تقنية في المملكة العربية السعودية أمراً سهلاً — بإزالة عقبات التوظيف حتى تتفرغ الفرق القيادية للمنتج والسوق والمهمة.</p>
+  </section>
+
+  <section class="statements">
+    <aside class="statements-sidebar" id="stmtSide">
+      <button class="statement-tab active" data-s="mission"><span>المهمة</span><span class="num">01</span></button>
+      <button class="statement-tab" data-s="vision"><span>الرؤية</span><span class="num">02</span></button>
+      <button class="statement-tab" data-s="values"><span>القيم</span><span class="num">03</span></button>
+      <button class="statement-tab" data-s="commitment"><span>الالتزام</span><span class="num">04</span></button>
+    </aside>
+    <div>
+      <article class="statement-card" id="stmt-mission">
+        <span class="eyebrow"><span class="dot"></span>المهمة</span>
+        <h3>نجعل التوظيف التقني <span class="accent">يختفي.</span></h3>
+        <p class="lede">مهمتنا هي إدارة عمليات اكتساب المواهب التقنية والتسليم الرقمي للشركات الطموحة في المملكة العربية السعودية — حتى لا تشغل تفكيرها أبداً بالتوظيف، بل فقط بما يُتيحه التوظيف الجيد.</p>
+        <p>هذا يعني توفر المهندس المناسب في فريقك بحلول الأسبوع الثالث. وعقوداً جاهزة قبل أن تطلبها. وتقارير أداء شهرية في صندوق بريدك، ثنائية اللغة، جاهزة لمجلس إدارتك.</p>
+        <p>نقيس نجاح مهمتنا بمقياس واحد: ندرة حاجة العميل إلى متابعتنا.</p>
+      </article>
+
+      <article class="statement-card" id="stmt-vision">
+        <span class="eyebrow"><span class="dot"></span>الرؤية</span>
+        <h3>الشريك التقني الأول <span class="accent">لبنّاة رؤية 2030.</span></h3>
+        <p class="lede">بحلول عام 2030، ستكون فليكسي ستارت أول اتصال لأي شركة — محلية أو دولية — تحتاج إلى بناء أو توسيع أو تحويل وظيفتها التقنية في المملكة العربية السعودية.</p>
+        <p>نؤمن بأن العقد القادم من التحول الرقمي السعودي ستقوده شركات متوسطة الحجم تتمحور حول التقنية — من 20 إلى 300 موظف، تتحرك بسرعة، وتحتاج إلى بنية تحتية موثوقة للمواهب. هذا هو عميلنا.</p>
+      </article>
+
+      <article class="statement-card" id="stmt-values">
+        <span class="eyebrow"><span class="dot"></span>القيم</span>
+        <h3>أربعة مبادئ. <span class="accent">بلا استثناء.</span></h3>
+        <div class="values-grid">
+          <div class="value"><div class="value-num">№01</div><div class="value-title">المرونة</div><div class="value-desc">تتغير احتياجات الأعمال. نماذج تعاقدنا تتكيف دون عقوبات أو احتكاكات.</div></div>
+          <div class="value"><div class="value-num">№02</div><div class="value-title">الدقة</div><div class="value-desc">نطابق أكثر من مجرد سيرة ذاتية. المهارات والثقافة والتوقيت وأسلوب العمل كلها تهم.</div></div>
+          <div class="value"><div class="value-num">№03</div><div class="value-title">القرب</div><div class="value-desc">مستشار بالاسم، متاح عبر واتساب، يعرف حزمتك التقنية وفريقك جيداً.</div></div>
+          <div class="value"><div class="value-num">№04</div><div class="value-title">الشراكة</div><div class="value-desc">نحتفظ بعملائنا لسنوات لا لصفقات. الاستبقاء هو مؤشر أدائنا الحقيقي.</div></div>
+          <div class="value"><div class="value-num">№05</div><div class="value-title">اللغة البسيطة</div><div class="value-desc">التقنية معقدة. نصائحنا ليست كذلك. نترجم دائماً.</div></div>
+          <div class="value"><div class="value-num">№06</div><div class="value-title">المكان</div><div class="value-desc">نحن قائمون في المملكة، مرخَّصون بها، ويقودنا سعوديون. جذورنا تحدد نصائحنا.</div></div>
+        </div>
+      </article>
+
+      <article class="statement-card" id="stmt-commitment">
+        <span class="eyebrow"><span class="dot"></span>الالتزام</span>
+        <h3>ضمانات الخدمة، <span class="accent">خطياً.</span></h3>
+        <p class="lede">كل مشروع في فليكسي ستارت مدعوم بميثاق خدمة بالتزامات ملموسة وقابلة للقياس — لا وعوداً تسويقية.</p>
+        <ul class="check-list" style="margin-top:24px;">
+          <li>قائمة مختصرة من المرشحين المُقيَّمين خلال 5 أيام عمل من توقيع الملخص.</li>
+          <li>الكفاءة منضمة وجاهزة للعمل خلال 2-3 أسابيع، وإلا نسرّع بلا تكاليف إضافية.</li>
+          <li>لقاءات أداء شهرية لجميع الكفاءات الموظفة.</li>
+          <li>ضمان استبدال خلال 30 يوماً إذا لم يلبِ التوظيف التوقعات.</li>
+          <li>معدل استجابة مضمون: 4 ساعات عمل بموجب SLA.</li>
+          <li>مراجعة سنوية لاستراتيجية التكنولوجيا والمواهب، حضورياً.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="leadership">
+    <div class="section-head" style="border:none;padding:0;margin-bottom:24px;">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>القيادة</span>
+        <h2 style="margin-top:20px;">الأشخاص خلف <span class="accent">الممارسة.</span></h2>
+      </div>
+      <p>شركاؤنا يعملون مع كل حساب عميل مباشرةً. هم من تتصل بهم.</p>
+    </div>
+    <div class="leaders">
+      ${ldr('خالد العتيبي','الشريك المدير · التوظيف التقني','https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=600&q=80&fit=crop&crop=faces')}
+      ${ldr('لينا بنت سعد','شريكة · الاستشارات التقنية','https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80&fit=crop&crop=faces')}
+      ${ldr('رامي منصور','شريك · تسليم المشاريع','https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80&fit=crop&crop=faces')}
+    </div>
+  </section>
+</div>
+`;
+function ldr(name,role,img){return`<div><div class="leader-visual" style="background-image:url('${img}');"></div><div class="leader-name">${name}</div><div class="leader-role">${role}</div></div>`;}
+
+views.services=()=>`
+<div class="page">
+  <section class="page-hero">
+    <span class="page-crumb">الخدمات والحلول · №002</span>
+    <h1>كل شيء من <span class="accent">الملخص</span> حتى <span class="accent">التسليم.</span></h1>
+    <p style="max-width:700px;margin-top:24px;color:var(--ink-2);font-size:17px;line-height:1.8;">ثلاثة تخصصات متكاملة بالكامل. تعاقد على واحد — أو دعنا ندير العمود الفقري التقني لكيانك السعودي كاملاً بعقد شهري واحد.</p>
+  </section>
+
+  <section class="services-page">
+    ${sd('01','التوظيف التقني','اكتساب مواهب تقنية شاملة لفرق قائمة في المملكة من أي حجم. نصبح محرك توظيف تقني خاص بك — من الاستقطاب والتقييم حتى الإدماج والإدارة المستمرة.',[
+      ['01','استقطاب المرشحين','بحث نشط في شبكة مواهبنا المنتقاة من 12,000+ متخصص تقني سعودي وغير سعودي.'],
+      ['02','التقييم التقني','تقييمات تقنية منظمة وتحقق من المراجع ومقابلات الملاءمة الثقافية.'],
+      ['03','إدارة العقود','صياغة عقود العمل وNDA والامتثال لقانون العمل السعودي.'],
+      ['04','دعم الإدماج','جاهزية اليوم الأول وتنسيق المعدات ودمج الفريق.'],
+      ['05','تتبع الأداء','مراجعات KPI شهرية وقياس رضا الكفاءات الموظفة.'],
+      ['06','ضمان الاستبدال','استبدال خلال 30 يوماً دون أسئلة إذا لم يلبِ التوظيف التوقعات.']
+    ])}
+    ${sd('02','الاستعانة بمصادر خارجية','سلّم مشاريعك الرقمية لفرقنا المُدارة. نطاق محدد، سعر ثابت، مسؤولية كاملة — ينفّذها مديرو مشاريع ومهندسون أقدام قائمون في المملكة.',[
+      ['01','تحديد النطاق','ورشة متطلبات وخريطة مراحل وعرض سعر ثابت خلال 5 أيام.'],
+      ['02','تشكيل الفريق','قائد أول + فريق متخصص من مجموعة مواهبنا المُقيَّمة.'],
+      ['03','التسليم الرشيق','تسليم قائم على السبرينت مع عروض توضيحية كل أسبوعين.'],
+      ['04','ضمان الجودة','QA مخصص في كل مرحلة — لا مفاجآت عند الإطلاق.'],
+      ['05','التسليم والتوثيق','توثيق كامل وتدريب ودعم 90 يوماً بعد الإطلاق مشمول.'],
+      ['06','خيار الاسترداد الشهري','التحول إلى فريق مُدار بعد المشروع للتطوير المستمر.']
+    ])}
+    ${sd('03','الاستشارات التقنية','استشارات تقنية استراتيجية وتطبيقية — من ترحيل السحابة وخرائط التحول الرقمي إلى تدقيق الأمن السيبراني وتقييمات جاهزية الذكاء الاصطناعي.',[
+      ['01','هندسة السحابة','تخطيط الترحيل إلى AWS وAzure وGCP والإشراف على التنفيذ.'],
+      ['02','الأمن السيبراني','تقييمات الثغرات وتصميم السياسات واستشارات امتثال هيئة الاتصالات.'],
+      ['03','التحول الرقمي','رقمنة العمليات الشاملة ودعم إدارة التغيير.'],
+      ['04','أنظمة ERP والمؤسسة','دعم اختيار SAP وOracle وMicrosoft Dynamics وتحديد النطاق والطرح.'],
+      ['05','استراتيجية الذكاء الاصطناعي والبيانات','تقييم الجاهزية وتحديد أولويات حالات الاستخدام واختيار الموردين.'],
+      ['06','استشارات CTO','خدمة CTO جزئي للشركات الناشئة التي تفتقر إلى قيادة تقنية بدوام كامل.']
+    ])}
+  </section>
+
+  <section class="cta-band" style="margin-top:80px;">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>التسعير</span>
+      <h3 style="margin-top:16px">الجمع بين الثلاثة <span class="accent">يوفّر الرابع.</span></h3>
+      <p>العملاء الذين يتعاقدون معنا على تخصصاتنا الثلاثة يدفعون عقداً شهرياً متكاملاً يقل عادةً بنسبة 20% عن مجموع الأجزاء — لأن سير عملنا الداخلي مترابط بالفعل.</p>
+      <a href="#/contact" class="btn btn-primary">اطلب عرضاً متكاملاً ${AL}</a>
+    </div>
+    <div style="border-right:1px solid var(--hairline);padding-right:40px;text-align:right;">
+      <span class="eyebrow">نموذج عقد · فريق 20 شخصاً</span>
+      <div class="naskh" style="font-size:44px;font-weight:400;margin-top:16px;direction:ltr;text-align:right;">24,000 ر.س<span style="font-size:16px;color:var(--ink-mute);">/شهر</span></div>
+      <div style="font-size:13px;color:var(--ink-mute);margin-top:8px;">شامل كل شيء، فاتورة شهرية، مدير حساب واحد، فريق واحد.</div>
+    </div>
+  </section>
+</div>
+`;
+function sd(num,title,desc,feats){return`<div class="service-detail">
+  <div class="service-detail-left">
+    <span class="eyebrow"><span class="dot"></span>التخصص</span>
+    <h3>${title}</h3>
+    <p>${desc}</p>
+    <a href="#/contact" class="btn btn-ghost">اطلب نطاق الخدمة ${AL}</a>
+  </div>
+  <div class="service-features">
+    ${feats.map(f=>`<div class="feat"><div class="feat-num">${f[0]}</div><div><div class="feat-title">${f[1]}</div><div class="feat-desc">${f[2]}</div></div></div>`).join('')}
+  </div>
+</div>`;}
+
+views.clients=()=>`
+<div class="page">
+  <section class="page-hero">
+    <span class="page-crumb">العملاء · №003</span>
+    <h1>فرق نفخر بـ<span class="accent">تمكينها.</span></h1>
+    <p style="max-width:680px;margin-top:24px;color:var(--ink-2);font-size:17px;line-height:1.8;">محفظة تضم 250+ عقداً نشطاً — من الشركات الناشئة الممولة والجهات الحكومية إلى الشركات متعددة الجنسيات الساعية إلى توسيع بصمتها التقنية السعودية.</p>
+  </section>
+
+  <section style="padding:60px 0 20px;">
+    <span class="eyebrow"><span class="dot"></span>عملاء مختارون · بإذنهم</span>
+  </section>
+
+  <div class="clients-grid">
+    ${cl('مركز الرياض الرقمي','حكومة / مدن ذكية','فريق تطوير متكامل · 45 مهنداً')}
+    ${cl('نوفا ميد السعودية','رعاية صحية / تقنية طبية','فريق منصة السجلات الطبية الإلكترونية')}
+    ${cl('هيليو للطاقة','طاقة متجددة','فريق أنظمة SCADA المستمر')}
+    ${cl('أيبكس للتقنية المالية','خدمات مالية','تحديث البنية التحتية المصرفية')}
+    ${cl('قصر للضيافة','ضيافة','بناء نظام إدارة الممتلكات')}
+    ${cl('نورثويند لوجستيكس','سلاسل إمداد / تقنية','منصة تتبع في الوقت الفعلي')}
+    ${cl('سبارك للتجزئة','تجزئة / تجارة إلكترونية','فريق التطبيق المحمول · 400 ألف مستخدم')}
+    ${cl('أطلس ميديا','إعلام / رقمي','تطوير منصة OTT')}
+    ${cl('فيردي للأغذية','أغذية / سلع استهلاكية','طرح ERP، 8 مصانع')}
+    ${cl('بيرل العقارية','عقارات','منصة بروبتك مستمرة')}
+    ${cl('فيرتكس للخدمات القانونية','خدمات مهنية','أتمتة التقنية القانونية')}
+    ${cl('لوميناري للتعليم الرقمي','تعليم','نظام إدارة التعلم')}
+  </div>
+
+  <section class="sectors">
+    <div class="section-head" style="border:none;padding:0;margin-bottom:24px;">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>القطاعات · العمق</span>
+        <h2 style="margin-top:20px;">حيث نذهب <span class="accent">عميقاً.</span></h2>
+      </div>
+      <p>المعرفة التقنية الخاصة بالقطاع مهمة — اختيارات التقنية ومتطلبات الأمان والتكامل تختلف. مستشارونا متخصصون.</p>
+    </div>
+    <div class="sector-list">
+      ${sr('01','التقنية والبرمجيات كخدمة','62 عميل')}
+      ${sr('02','الرعاية الصحية وعلوم الحياة','28 عميل')}
+      ${sr('03','الطاقة والطاقة المتجددة','19 عميل')}
+      ${sr('04','الخدمات المالية والتقنية المالية','45 عميل')}
+      ${sr('05','اللوجستيات وسلاسل الإمداد','22 عميل')}
+      ${sr('06','الحكومة والمدن الذكية','31 عميل')}
+      ${sr('07','التجزئة والتجارة الإلكترونية','27 عميل')}
+      ${sr('08','التعليم والتعليم الرقمي','16 عميل')}
+    </div>
+  </section>
+</div>
+
+<section class="testimonial">
+  <div class="testimonial-inner">
+    <span class="eyebrow"><span class="dot"></span>بكلماتهم</span>
+    <div id="testiQuote" style="margin-top:32px;">
+      <div class="testimonial-quote">
+        <span class="mark">«</span>انتقلنا من شركة استشارات كبرى إلى فليكسي ستارت متوقّعين تباطؤاً في التسليم. بعد ثلاثة أشهر، أُطلقت منصتنا قبل الموعد، ولديّ مدير حساب يفهم قاعدة كودنا فعلاً.<span class="mark">»</span>
+      </div>
+      <div class="testimonial-meta">
+        <span class="name">سارة م.</span>
+        <span>·</span>
+        <span>المديرة التقنية، أيبكس للتقنية المالية</span>
+      </div>
+    </div>
+    <div class="testi-nav" id="testiNav">
+      <button class="testi-dot active" data-i="0"></button>
+      <button class="testi-dot" data-i="1"></button>
+      <button class="testi-dot" data-i="2"></button>
+    </div>
+  </div>
+</section>
+
+<div class="page">
+  <section class="cta-band" style="margin-top:0;">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>كن عميلاً</span>
+      <h3 style="margin-top:16px;">انضم إلى <span class="accent">محفظة حذرة.</span></h3>
+      <p>نقبل عدداً محدوداً من العقود الجديدة كل ربع سنة للحفاظ على جودة اهتمامنا. إذا كنت تفكر في التغيير، نرحب بمحادثة.</p>
+      <a href="#/contact" class="btn btn-primary">عرّف بشركتك ${AL}</a>
+    </div>
+    <div style="border-right:1px solid var(--hairline);padding-right:40px;text-align:right;">
+      <span class="eyebrow">استيعاب الربع الحالي</span>
+      <div class="naskh" style="font-size:52px;font-weight:400;margin-top:12px;direction:ltr;text-align:right;">4 <span style="color:var(--blue);font-style:italic;">of 10</span></div>
+      <div style="font-size:13px;color:var(--ink-mute);margin-top:4px;">مقاعد عقود جديدة متبقية — الربع الثاني 2026.</div>
+    </div>
+  </section>
+</div>
+`;
+function cl(n,s,note){return`<div class="client-cell"><span class="client-sector">${s}</span><span class="client-name">${n}</span><span class="client-note">${note}</span></div>`;}
+function sr(n,name,count){return`<div class="sector"><span class="sector-num">${n}</span><span class="sector-name">${name}</span><span class="sector-count">${count}</span></div>`;}
+
+views.contact=()=>`
+<div class="page">
+  <section class="page-hero">
+    <span class="page-crumb">تواصل معنا · №004</span>
+    <h1>لنجري <span class="accent">محادثة حقيقية.</span></h1>
+    <p style="max-width:640px;margin-top:24px;color:var(--ink-2);font-size:17px;line-height:1.8;">شارك ببعض التفاصيل وسيرد عليك مستشار خلال يوم عمل واحد بملخص كفاءات أو موعد اجتماع — أيهما تفضل.</p>
+  </section>
+
+  <section class="contact-page">
+    <div class="contact-grid">
+      <form class="contact-form" id="contactForm">
+        <div class="field-row">
+          <div class="field"><label>اسمك</label><input type="text" placeholder="مثال: خالد الراشد" required/></div>
+          <div class="field"><label>الشركة</label><input type="text" placeholder="اسم الشركة" required/></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>البريد الإلكتروني</label><input type="email" placeholder="name@company.com" required/></div>
+          <div class="field"><label>الهاتف (اختياري)</label><input type="tel" placeholder="+966 ..."/></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>حجم الفريق في المملكة</label><select><option>المؤسسون فقط</option><option>1 – 10</option><option selected>11 – 50</option><option>51 – 200</option><option>200+</option></select></div>
+          <div class="field"><label>الحالة</label><select><option>نستكشف الدخول إلى المملكة</option><option selected>كيان قائم، نُوسّع فريقنا التقني</option><option>نراجع موردي التقنية الحاليين</option><option>نمو أو إعادة هيكلة الفريق التقني</option></select></div>
+        </div>
+        <div class="field">
+          <label>الخدمات المطلوبة</label>
+          <div class="chips" id="chips">
+            <button type="button" class="chip active" data-s="staff">التوظيف التقني</button>
+            <button type="button" class="chip" data-s="proj">الاستعانة بمصادر خارجية</button>
+            <button type="button" class="chip" data-s="cons">الاستشارات التقنية</button>
+            <button type="button" class="chip" data-s="all">عقد متكامل</button>
+          </div>
+        </div>
+        <div class="field"><label>كيف يمكننا مساعدتك؟</label><textarea placeholder="بضعة أسطر عن مشروعك وحزمتك التقنية وما تحتاجه."></textarea></div>
+        <div style="display:flex;gap:16px;align-items:center;padding-top:12px;">
+          <button type="submit" class="btn btn-primary">أرسل إلى مكتب الشريك ${AL}</button>
+          <span style="font-size:12px;color:var(--ink-mute);">رد خلال يوم عمل واحد</span>
+        </div>
+      </form>
+      <aside class="contact-info">
+        <div class="info-block"><h4>الرياض · المقر الرئيسي</h4><p>طريق الأمير محمد بن عبدالعزيز<br/>حي الصحافة، مبنى 12<br/>الرياض 13321</p></div>
+        <div class="info-block"><h4>مكتب الشريك</h4><p><a href="mailto:hello@flexistart.sa">hello@flexistart.sa</a></p><p><a href="tel:+966112345678" style="direction:ltr;display:inline-block;">+966 11 234 5678</a></p><p style="font-size:13px;color:var(--ink-mute);margin-top:8px;">الأحد – الخميس · 08:30 – 17:30</p></div>
+        <div class="info-block" style="border:none;"><h4>المكاتب الإقليمية</h4><p style="font-size:17px;">جدة — برج طريق الملك<br/>الدمام — البوابة التجارية</p><p style="font-size:13px;color:var(--ink-mute);margin-top:8px;">بموعد مسبق، بقيادة فريق الرياض.</p></div>
+      </aside>
+    </div>
+    <div class="map-ph"><span class="map-lbl">الخريطة — حي الصحافة، الرياض</span><div class="map-pin"></div></div>
+  </section>
+</div>
+`;
+
+function bindDynamic(){
+  document.querySelectorAll('#stmtSide .statement-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('#stmtSide .statement-tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const el=document.getElementById('stmt-'+tab.dataset.s);
+      if(el){const y=el.getBoundingClientRect().top+window.scrollY-100;window.scrollTo({top:y,behavior:'smooth'});}
+    });
+  });
+  document.querySelectorAll('#chips .chip').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('active')));
+  const form=document.getElementById('contactForm');
+  if(form){form.addEventListener('submit',e=>{e.preventDefault();toast('شكراً — سيتواصل معك أحد المستشارين قريباً.');form.reset();});}
+
+  const quotes=[
+    {q:'انتقلنا من شركة استشارات كبرى إلى فليكسي ستارت متوقّعين تباطؤاً في التسليم. بعد ثلاثة أشهر، أُطلقت منصتنا قبل الموعد، ولديّ مدير حساب يفهم قاعدة كودنا فعلاً.',name:'سارة م.',role:'المديرة التقنية، أيبكس للتقنية المالية'},
+    {q:'انطلق مركزنا التقني في المملكة من صفر إلى 35 مهندساً في ستة أسابيع. تولّت فليكسي ستارت الاستقطاب والتقييم والعقود والإدماج — وصلنا مستعدين للبناء.',name:'جيمس أو.',role:'المدير الإقليمي، نورثويند لوجستيكس'},
+    {q:'ما نقدّره أكثر هو الاتساق. كل سبرينت، نفس الجودة، نفس التواصل. في بيئة الشركات الناشئة، هذا الموثوقية لا تُقدَّر بثمن.',name:'نورا ك.',role:'نائبة رئيس الهندسة، سبارك للتجزئة'}
+  ];
+  const dots=document.querySelectorAll('#testiNav .testi-dot');
+  const qbox=document.getElementById('testiQuote');
+  if(dots.length&&qbox){
+    let i=0;
+    const render=()=>{const q=quotes[i];qbox.innerHTML=`<div class="testimonial-quote"><span class="mark">«</span>${q.q}<span class="mark">»</span></div><div class="testimonial-meta"><span class="name">${q.name}</span><span>·</span><span>${q.role}</span></div>`;dots.forEach((d,di)=>d.classList.toggle('active',di===i));};
+    dots.forEach(d=>d.addEventListener('click',()=>{i=+d.dataset.i;render();}));
+    clearInterval(window._tInt);window._tInt=setInterval(()=>{i=(i+1)%quotes.length;render();},7000);
+    render();
+  }
+}
+
+if(!location.hash)location.hash='#/';
+route();
+
+const hamburger=document.getElementById('hamburger');
+const mobileMenu=document.getElementById('mobileMenu');
+function closeMobileMenu(){hamburger.classList.remove('open');mobileMenu.classList.remove('open');document.body.style.overflow='';}
+hamburger.addEventListener('click',()=>{
+  const isOpen=mobileMenu.classList.toggle('open');
+  hamburger.classList.toggle('open',isOpen);
+  document.body.style.overflow=isOpen?'hidden':'';
+});
+mobileMenu.querySelectorAll('.nav-link,#mobileMenuCta').forEach(el=>{el.addEventListener('click',closeMobileMenu);});
+</script>
+</body>
+</html>
